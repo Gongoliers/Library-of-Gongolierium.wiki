@@ -159,3 +159,5 @@ xbox.DPAD_UP.whenPressed(new ExampleCommand3());
 double trig = xbox.getTrigger(); // gets the combined left and right trigger values
 double x = xbox.getLeftX(); // gets the position of the left analog stick along the x axis.
 ```
+
+See [WPILib ScreenStepsLive](http://wpilib.screenstepslive.com/s/4485/m/13810/l/241904-running-commands-on-joystick-input?id=241904-running-commands-on-joystick-input) for more information on the Button class. 
