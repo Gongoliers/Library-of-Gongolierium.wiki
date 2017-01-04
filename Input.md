@@ -129,9 +129,21 @@ tilt.getTilt();
 The collision sensor can be used to determine if the robot has collided with another object on the field. This sensor can be used to prevent further damage upon colliding with something. This sensor takes an Accelerometer and a magnitude threshold in g-forces. This is also a Switch, so it contains the isTriggered method to determine if a collision has occurred. 
 ```Java
 Switch collision = new CollisionSensor(new BuiltInAccelerometer(), 10);
+
 while(!collision.isTriggered()){
     // do something
 }
 
 // brace for impact!
+```
+
+## Linear and gravitational acceleration sensors
+Sometimes it may be useful to detect just the acceleration that the robot is producing rather than having gravity in the picture or vice-versa. This is where the LinearAccelerationSensor and GravitySensor come into play. Both implement Accelerometer, so they return their respective kind of acceleration in the x, y, and z axes in g-forces. Both also take an Accelerometer. 
+```Java
+Accelerometer builtIn = new BuiltInAccelerometer();
+Accelerometer gravity = new GravitySensor(builtIn);
+Accelerometer linear = new LinearAccelerationSensor(builtIn);
+
+gravity.getY();
+linear.getX();
 ```
