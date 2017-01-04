@@ -1,0 +1,5 @@
+* [Switches](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#switches)
+    * [Switch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#switch)
+    * [ResettableSwitch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#resettableswitch)
+    * [LimitSwitch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#limitswitch)
+    * [Boolean Switch Operations](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#boolean-switch-operations)
