@@ -76,3 +76,13 @@ Trip sensors are Switches which are triggered when the current or voltage exceed
 * VoltageTripSensor
     * HighVoltageSensor
     * LowVoltageSensor
+
+```Java
+// More on specific current sensors will be presented further in this wiki.
+CurrentSensor sensor = new PDPCurrentSensor(0);
+CurrentTripSensor safetyStop = new HighCurrentSensor(sensor, 10);
+
+while(!safetyStop.isTriggered()){
+    // do something
+}
+```
