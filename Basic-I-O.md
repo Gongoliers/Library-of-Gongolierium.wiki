@@ -51,6 +51,7 @@ static Switch or(Switch s1, Switch s2)
 Switch topLimit = new LimitSwitch(0);
 Switch objectDetection = new LimitSwitch(1);
 
+// Create a switch in which both the topLimit and the objectDetection switches need to be false
 Switch armMovementUpAllowed = Switch.and(topLimit.invert(), objectDetection.invert());
 
 while(armMovementUpAllowed){
