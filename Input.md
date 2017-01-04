@@ -147,3 +147,15 @@ Accelerometer linear = new LinearAccelerationSensor(builtIn);
 gravity.getY();
 linear.getX();
 ```
+
+# User input
+## EnhancedXboxController
+WPILib now supplied an XboxController class, but the EnhancedXboxController contains Buttons for all of the buttons, triggers, and D-Pad directions on the controller, and easier ways to access the analog sticks and vibration. The following is an example usage of the EnhancedXboxController class:
+```Java
+EnhancedXboxController xbox = new EnhancedXboxController(0);
+xbox.LT.whenPressed(new ExampleCommand());
+xbox.START.whileHeld(new ExampleCommand2());
+xbox.DPAD_UP.whenPressed(new ExampleCommand3());
+double trig = xbox.getTrigger(); // gets the combined left and right trigger values
+double x = xbox.getLeftX(); // gets the position of the left analog stick along the x axis.
+```
