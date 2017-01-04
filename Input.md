@@ -114,3 +114,24 @@ The built in voltage sensor is the BatteryVoltageSensor. The BatteryVoltageSenso
 VoltageSensor battery = new BatteryVoltageSensor();
 battery.getVoltage();
 ```
+
+# Accelerometer based sensors
+Accelerometer data in itself is not the most useful in FRC because of the large amount of noise in its readings. However, it does have several applications explained below. 
+
+## Tilt sensor
+Accelerometers can detect the tilt of the robot with respect to the ground. This can be used to balance the robot, bracing for impact on a fall, or determine if the robot is on a ramp. The TiltSensor class takes an Accelerometer and it contains a single method, getTilt which returns the tilt in degrees.
+```Java
+TiltSensor tilt = new TiltSensor(new BuiltInAccelerometer());
+tilt.getTilt();
+```
+
+## Collision sensor
+The collision sensor can be used to determine if the robot has collided with another object on the field. This sensor can be used to prevent further damage upon colliding with something. This sensor takes an Accelerometer and a magnitude threshold in g-forces. This is also a Switch, so it contains the isTriggered method to determine if a collision has occurred. 
+```Java
+Switch collision = new CollisionSensor(new BuiltInAccelerometer(), 10);
+while(!collision.isTriggered()){
+    // do something
+}
+
+// brace for impact!
+```
