@@ -69,7 +69,7 @@ double getVoltage()
 The getCurrent is for the CurrentSensor and the getVoltage is for the VoltageSensor. By themselves, these classes aren't all too useful (you could use the VoltageSensor to adjust speeds based on battery voltage). This is why the following two component types were created. 
 
 ## Trip sensors
-Trip sensors are Switches which are triggered when the current or voltage exceeds or dips below a threshold. They are useful for implementing safety stops which can stop a motor if the current gets too high or similar applications. There are four different trip sensors and two trip sensor interfaces. Their are two different trip sensor types for each the CurrentSensor and VoltageSensor: High and Low. The following is the list of classes:
+Trip sensors are Switches which are triggered when the current or voltage exceeds or dips below a threshold. They are useful for implementing safety stops which can stop a motor if the current gets too high or similar applications. There are four different trip sensors and two trip sensor interfaces. There are two different trip sensor types for each the CurrentSensor and VoltageSensor: High and Low. The following is the list of classes:
 * CurrentTripSensor
     * HighCurrentSensor
     * LowCurrentSensor
@@ -80,9 +80,37 @@ Trip sensors are Switches which are triggered when the current or voltage exceed
 ```Java
 // More on specific current sensors will be presented further in this wiki.
 CurrentSensor sensor = new PDPCurrentSensor(0);
-CurrentTripSensor safetyStop = new HighCurrentSensor(sensor, 10);
+CurrentTripSensor safetyStop = new HighCurrentSensor(sensor, 50);
 
 while(!safetyStop.isTriggered()){
     // do something
 }
+```
+
+## Spike sensors
+Spike sensors detect a spike upward or downward in a CurrentSensor or VoltageSensor. Spike sensors can be used to detect unusual activity in voltage or when a load passes through an intake system current sensor (upward spike). Each spike sensor takes its corresponding trip sensor where a high trip sensor is for upward spikes and a low trip sensor is for downward spikes. The spike sensors implement ResettableSwitch and will need to be reset after each spike is detected. 
+
+```Java
+CurrentSensor sensor = new PDPCurrentSensor(0);
+CurrentTripSensor intakeSensor = new HighCurrentSensor(sensor, 7);
+CurrentSpikeSensor boulderDetection = new CurrentSpikeSensor(intakeSensor);
+
+while(!boulderDetection.isTriggered()){
+    // intake
+}
+
+// stop, boulder passed through current sensor
+```
+
+## Built in voltage and current sensors
+By default there is one type of current sensor and one type of voltage sensor implemented in the Library of Gongolierium. The built in current sensor is the PDPCurrentSensor. The PDPCurrentSensor takes a PowerDistributionPanel instance and the port of a motor or device to monitor. If no PowerDistributionPanel is provided, the default will be used though issues may occur when creating multiple PDPCurrentSensors that way. The PDPCurrentSensor implements CurrentSensor.
+```Java
+CurrentSensor sensor = new PDPCurrentSensor(new PowerDistributionPanel(), 0);
+sensor.getCurrent();
+```
+
+The built in voltage sensor is the BatteryVoltageSensor. The BatteryVoltageSensor monitors the voltage of the main battery on the robot. The BatteryVoltageSensor implements VoltageSensor.
+```Java
+VoltageSensor battery = new BatteryVoltageSensor();
+battery.getVoltage();
 ```
