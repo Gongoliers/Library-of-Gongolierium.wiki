@@ -58,4 +58,21 @@ while(armMovementUpAllowed){
 ***
 
 # Voltage and Current Sensors
-## 
+## CurrentSensor and VoltageSensor
+The Library of Gongolierium defines two interfaces for getting the current or voltage of a sensor. The methods for each interface are as follows:
+```Java
+double getCurrent()
+
+double getVoltage()
+```
+
+The getCurrent is for the CurrentSensor and the getVoltage is for the VoltageSensor. By themselves, these classes aren't all too useful (you could use the VoltageSensor to adjust speeds based on battery voltage). This is why the following two component types were created. 
+
+## Trip sensors
+Trip sensors are Switches which are triggered when the current or voltage exceeds or dips below a threshold. They are useful for implementing safety stops which can stop a motor if the current gets too high or similar applications. There are four different trip sensors and two trip sensor interfaces. Their are two different trip sensor types for each the CurrentSensor and VoltageSensor: High and Low. The following is the list of classes:
+* CurrentTripSensor
+    * HighCurrentSensor
+    * LowCurrentSensor
+* VoltageTripSensor
+    * HighVoltageSensor
+    * LowVoltageSensor
