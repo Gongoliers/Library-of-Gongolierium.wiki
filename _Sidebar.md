@@ -1,5 +1,3 @@
-* [Switches](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#switches)
-    * [Switch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#switch)
-    * [ResettableSwitch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#resettableswitch)
-    * [LimitSwitch](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#limitswitch)
-    * [Boolean Switch Operations](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#boolean-switch-operations)
+* [Input](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input)
+    * [Switches](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#switches)
+    * [Voltage and Current Sensors](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#voltage-and-current-sensors)
