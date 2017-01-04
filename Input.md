@@ -1,11 +1,5 @@
-## I/O
-The Library of Gongolierium provides many input and output components which can be used to simplify interaction with subsystems and devices.
-
-***
-
-## Input
-### Switches
-#### Switch
+## Switches
+### Switch
 One of the core devices in the I/O framework is a Switch. A switch is an input device which can be triggered. All switches contain the method:
 
 ```Java
@@ -14,7 +8,7 @@ boolean isTriggered()
 
 This method specifies when the given switch is active. 
 
-#### ResettableSwitch
+### ResettableSwitch
 The ResettableSwitch interface extends Switch to add the following method:
 ```Java
 void reset()
@@ -22,7 +16,7 @@ void reset()
 
 This method causes the switch to become inactive (isTriggered() will return false). ResettableSwitches are good for cases when a non-physical switch can hold the state (such as an intake mechanism determining whether it picked up an object). 
 
-#### LimitSwitch
+### LimitSwitch
 A limit switch is a piece of hardware which determines is a lever is open or closed. It is commonly used to determine if a device is at a certain limit (top, bottom, etc.). The LimitSwitch class implements Switch, so it contains the isTriggered method. A LimitSwitch can be created through the following line of code:
 
 ```Java
@@ -31,7 +25,7 @@ Switch topLimit = new LimitSwitch(0);
 
 * Note it is better in most cases to use polymorphism; that is make the variable type the most general type needed (in this case Switch, because LimitSwitch implements Switch) so it will be easier to change the specific type of object in the future. 
 
-#### Boolean Switch operations
+### Boolean Switch operations
 The Switch interface also contains a default method called invert with the following signature:
 ```Java
 Switch invert()
@@ -46,7 +40,7 @@ static Switch and(Switch s1, Switch s2)
 static Switch or(Switch s1, Switch s2)
 ```
 
-#### Switch example
+### Switch example
 ```Java
 Switch topLimit = new LimitSwitch(0);
 Switch objectDetection = new LimitSwitch(1);
