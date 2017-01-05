@@ -173,3 +173,15 @@ Adjusting the power of the joystick will give different sensitivities at differe
 
 ### Deadzones
 There are 3 types of deadzones provided in the JoystickTransfomer class: deadzone (axial), radial deadzone, and scaled radial deadzone. The axial deadzone is the most common deadzone, and it just silences (sets to 0) a value that is between +/- threshold. The radial deadzone accepts an x and y value from the joystick and will silences values in which the magnitude of the input is less than the threshold. The scaled radial deadzone does the same as the radial deadzone, except it will scale the resulting good zone from 0 to +/- 1 instead of +/- threshold to +/- 1. Deadzones are useful to prevent movement from noise or slight movements of a joystick.
+
+# Camera
+The Library of Gongolierium provides a complete camera framework for detecting targets. 
+
+## CameraInterface
+The CameraInterface is a generalized representation of a camera's functions which can be used to abstract away the type of camera being used. Currently only the MicrosoftLifeCam is supported, but Axis camera support will be added in the future. For a full breakdown of the functions provided, see the JavaDocs.  
+
+### MicrosoftLifeCam
+The MicrosoftLifeCam class implements the CameraInferface and can be used to gain access to the Microsoft LifeCam. This class accepts a port number of the camera, which can be found using the RoboRIO web utility (ex: listed as "cam0", so the port is 0). 
+
+## Camera
+A standardized framework for getting useful information from a CameraInterface. The Camera class uses a Builder pattern (Camera.Builder) which allows you to specify TargetSpecifications, the target and normal exposure and brightness, and whether the target should be outlined. By default, the Camera will begin streaming images to the SmartDashboard using the CameraServer when it is created. You can manually toggle targetMode using this class as well. You can also locate the target using the Camera class both synchronously or asynchronously. 
