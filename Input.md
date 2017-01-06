@@ -182,6 +182,38 @@ The CameraInterface is a generalized representation of a camera's functions whic
 
 ### MicrosoftLifeCam
 The MicrosoftLifeCam class implements the CameraInferface and can be used to gain access to the Microsoft LifeCam. This class accepts a port number of the camera, which can be found using the RoboRIO web utility (ex: listed as "cam0", so the port is 0). 
+```Java
+CameraInterface cam = new MicrosoftLifeCam(0);
+```
 
 ## Camera
 A standardized framework for getting useful information from a CameraInterface. The Camera class uses a Builder pattern (Camera.Builder) which allows you to specify TargetSpecifications, the target and normal exposure and brightness, and whether the target should be outlined. By default, the Camera will begin streaming images to the SmartDashboard using the CameraServer when it is created. You can manually toggle targetMode using this class as well. You can also locate the target using the Camera class both synchronously or asynchronously. 
+```Java
+Camera camera = new Camera.Builder(new MicrosoftLifeCam(0))
+    .addTargetSpecification("High Goal", new HighGoalSpecs()) // more on this further down
+    .build();
+
+camera.enableTargetMode();
+
+/* The following variables were defined as class instance variables for this class, let's call an instance of this class X
+    
+    public final Object lock = new Object();
+    public TargetReport targetLocation = null;
+    public long targetFoundTime = -1;
+*/
+
+camera.continuouslyFindTargetAsync("High Goal", 400, (target) -> {
+    if (target != null && target.confidence() > 50) {
+        synchronized (lock) {
+            targetLocation = target;
+            targetFoundTime = System.currentTimeMillis();
+        }
+    }
+}).start();
+
+// In another class
+
+synchronized(X.lock){
+    // do something with X.targetLocation and x.targetFoundTime
+}
+
