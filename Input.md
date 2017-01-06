@@ -190,7 +190,7 @@ CameraInterface cam = new MicrosoftLifeCam(0);
 A standardized framework for getting useful information from a CameraInterface. The Camera class uses a Builder pattern (Camera.Builder) which allows you to specify TargetSpecifications, the target and normal exposure and brightness, and whether the target should be outlined. By default, the Camera will begin streaming images to the SmartDashboard using the CameraServer when it is created. You can manually toggle targetMode using this class as well. You can also locate the target using the Camera class both synchronously or asynchronously. 
 ```Java
 Camera camera = new Camera.Builder(new MicrosoftLifeCam(0))
-    .addTargetSpecification("High Goal", new HighGoalSpecs()) // more on this further down
+    .addTargetSpecification("High Goal", new HighGoalSpecs()) // more on this further down, but HighGoalSpecs is not a built in class
     .build();
 
 camera.enableTargetMode();
@@ -217,3 +217,11 @@ synchronized(X.lock){
     // do something with X.targetLocation and x.targetFoundTime
 }
 
+## TargetSpecifications
+A TargetSpecifications instance provides the specs of a target including its height, width, hsv color, and area. The specs are used by the targeting feature of the camera to provide accurate information about the target in the given units.
+* As a side note, be sure to keep your units consistent throughout your program. Settle on a common system like metric or US customary and then pick an appropriate unit for each type of measurement (ex: distance will always be in meters). If inconsistent units are used, the Library of Gongolierium may not function as desired. 
+
+You can create TargetSpecifications by implementing its methods. Built in LED color hsv values using retroreflective targets can be found in the LEDColor class. 
+
+## TargetReport
+A TargetReport contains information about the target located by the camera which includes: confidence (from 0 to 100 which is how closely did the target match the given specifications), angle (in degrees) to the target from the camera, distance (in the same units as the supplied TargetSpecifications) to the target from the camera, and the aiming coordinates which are the normalized position of the target relative to the center of the image (from -1 to 1). A TargetReport can also be moved relative to any position on the robot using the TargetTF class. More on transforms and the TargetTF class can be found in a later section. 
