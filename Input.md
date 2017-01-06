@@ -216,6 +216,7 @@ camera.continuouslyFindTargetAsync("High Goal", 400, (target) -> {
 synchronized(X.lock){
     // do something with X.targetLocation and x.targetFoundTime
 }
+```
 
 ## TargetSpecifications
 A TargetSpecifications instance provides the specs of a target including its height, width, hsv color, and area. The specs are used by the targeting feature of the camera to provide accurate information about the target in the given units.
