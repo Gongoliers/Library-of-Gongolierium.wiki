@@ -168,11 +168,27 @@ The JoystickTransformer class contains several static methods which can be used 
 ### Sensitivity
 The sensitivity of the joystick determines how sudden slight movements of the joystick are. Sensitivity is defined on the range [0, Inf) where 0 is no sensitivity (no movement) and greater values mean the robot will get to full speed quicker. Sensitivities less than 1 will set the limit the max speed of the robot to the sensitivity passed in.
 
+![](https://github.com/Gongoliers/Library-of-Gongolierium/blob/master/images/joystickTransformerSensitivity0.5.png)
+
+Sensitivity of 0.5
+
 ### Power
 Adjusting the power of the joystick will give different sensitivities at different speeds. For example, powers less than 1 will have higher sensitivity with low speeds, and lower sensitivities with high speeds. Powers greater than 1 will provide lower sensitivities at low speeds and higher sensitivities for high speeds. Powers greater than 1 are good for applications in which the robot must have fine control in low speeds but higher sensitivity in normal operations.
 
+![](https://github.com/Gongoliers/Library-of-Gongolierium/blob/master/images/joystickTransformerPower2.png)
+
+Power of 2
+
 ### Deadzones
 There are 3 types of deadzones provided in the JoystickTransfomer class: deadzone (axial), radial deadzone, and scaled radial deadzone. The axial deadzone is the most common deadzone, and it just silences (sets to 0) a value that is between +/- threshold. The radial deadzone accepts an x and y value from the joystick and will silences values in which the magnitude of the input is less than the threshold. The scaled radial deadzone does the same as the radial deadzone, except it will scale the resulting good zone from 0 to +/- 1 instead of +/- threshold to +/- 1. Deadzones are useful to prevent movement from noise or slight movements of a joystick.
+
+![](https://github.com/Gongoliers/Library-of-Gongolierium/blob/master/images/joystickTransformerDeadzone0.1.png)
+
+Deadzone of 0.1
+
+![](https://github.com/Gongoliers/Library-of-Gongolierium/blob/master/images/joystickTransformerRadialDeadzone0.1.png)
+
+Radial deadzone of 0.1
 
 # Camera
 The Library of Gongolierium provides a complete camera framework for detecting targets. 
