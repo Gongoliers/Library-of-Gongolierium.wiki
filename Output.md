@@ -19,5 +19,25 @@ motor.setPWM(0.5);
 
 // Set the voltage, this will remain constant unless the battery drops lower than 6V (assuming called in a loop or execute block)
 motor.setVoltage(6);
+```
 
+## Following modes
+
+Sometimes it is useful for motors to be kept in sync. For example, drivetrain motors on the same side will need to have the same output value if it is a tank drive setup. 
+
+The following is an example of motor following in Java:
+
+```Java
+// Create some motors
+SpeedController speedController = new VictorSP(0);
+Motor motor = new Motor(speedController);
+
+SpeedController speedController2 = new VictorSP(1);
+Motor motor2 = new Motor(speedController2);
+
+// The second motor will now reflect the state of the first motor
+motor2.follow(motor);
+
+// Setting the voltage of the first motor will implicitly set the voltage of the second to 7V backward.
+motor.setVoltage(7, IMotor.Direction.Backward);
 ```
