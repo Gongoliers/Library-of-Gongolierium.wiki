@@ -4,3 +4,5 @@
     * [Accelerometer Based Sensors](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#accelerometer-based-sensors)
     * [User Input](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/input#user-input)
 * [Output](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output)
+    * [Motor](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#motor)
+    * [Piston](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#piston)
