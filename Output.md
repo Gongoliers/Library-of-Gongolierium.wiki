@@ -41,3 +41,23 @@ motor2.follow(motor);
 // Setting the voltage of the first motor will implicitly set the voltage of the second to 7V backward.
 motor.setVoltage(7, IMotor.Direction.Backward);
 ```
+
+# Piston
+The piston class builds upon the Solenoid class in WPILib by renaming methods to something more suitable and allowing the class to be easily tested without a robot.
+
+## Extend and retract
+
+Here is an example of extending and retracting a piston in Java:
+
+```Java
+FRCSolenoid solenoid = new FRCSolenoid(0);
+Piston piston = new Piston(solenoid);
+
+// Extend
+piston.extend();
+piston.isExtended(); // This is true
+
+// Retract
+piston.retract();
+piston.isRetracted(); // This is true
+```
