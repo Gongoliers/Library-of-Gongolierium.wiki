@@ -39,11 +39,12 @@ Motor motor2 = new Motor(speedController2);
 motor2.follow(motor);
 
 // Setting the voltage of the first motor will implicitly set the voltage of the second to 7V backward.
+// Note: you do not have to specify the direction, making the voltage -7 is equivalent to the following line.
 motor.setVoltage(7, IMotor.Direction.Backward);
 ```
 
 # Piston
-The piston class builds upon the Solenoid class in WPILib by renaming methods to something more suitable and allowing the class to be easily tested without a robot.
+The Piston class builds upon the Solenoid class in WPILib by renaming methods to something more suitable and allowing the class to be easily tested without a robot.
 
 ## Extend and retract
 
