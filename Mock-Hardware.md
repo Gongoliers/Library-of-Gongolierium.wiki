@@ -6,7 +6,7 @@ You can use JUnit to conduct unit testing of your robot code by adding the follo
 ```Gradle
 dependencies {
     ...
-    testCompile group: 'junit', name: 'junit', version: '4.12'
+    testCompile 'junit:junit:4.12'
 }
 ```
 
