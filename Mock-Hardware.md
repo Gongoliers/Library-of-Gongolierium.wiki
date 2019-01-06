@@ -1,0 +1,1 @@
+Mock hardware allows teams to test their robot code using unit tests on their development machine.
