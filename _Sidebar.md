@@ -6,3 +6,4 @@
 * [Output](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output)
     * [Motor](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#motor)
     * [Piston](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#piston)
+* [Mock Hardware](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware)
