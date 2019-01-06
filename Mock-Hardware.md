@@ -10,6 +10,8 @@ dependencies {
 }
 ```
 
+Create unit tests in the src/test/java directory (see the structure of this project as an example). You can execute tests using the gradle `test` task.
+
 When creating subsystems, you should use the concept of dependency injection, which means you will use the constructor of subsystems to pass in the needed hardware. 
 
 Example:
