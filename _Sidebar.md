@@ -11,3 +11,4 @@
     * [Using Mock Hardware Components](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware#using-mock-hardware-components)
 * [Controlled Motion](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Controlled-Motion)
     * [Simple path following](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Controlled-Motion#simple-path-following)
+    * [Motion Profiling](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Controlled-Motion#motion-profiling)
