@@ -9,3 +9,5 @@
 * [Mock Hardware](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware)
     * [Unit Testing for FRC](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware#unit-testing-for-frc)
     * [Using Mock Hardware Components](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware#using-mock-hardware-components)
+* [Controlled Motion](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Controlled-Motion)
+    * [Simple path following](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Controlled-Motion#simple-path-following)
