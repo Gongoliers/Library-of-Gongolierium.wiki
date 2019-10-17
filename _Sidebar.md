@@ -5,7 +5,6 @@
     * [Orientation](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Input#orientation)
     * [User Input](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/input#user-input)
 * [Output](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output)
-    * [Motor](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#motor)
     * [Piston](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Output#piston)
 * [Mock Hardware](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware)
     * [Unit Testing for FRC](https://github.com/Gongoliers/Library-of-Gongolierium/wiki/Mock-Hardware#unit-testing-for-frc)
