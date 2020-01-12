@@ -1,7 +1,7 @@
 Many drivetrain programs can become complex as different features are added to meet a team's needs. Drivetrain modules simplify a team's drivetrain code while still adding the needed complexity. Modules can be installed into a ModularDrivetrain instance and currently only work for arcade driving. 
 
 ## ModularDrivetrain
-The modular drivetrain is a wrapper around a DifferentialDrivetrain which allows a drivetrain to install modules. All modules are run, in the order that they are installed, when the ModularDrivetrain.arcade() method is called. 
+The modular drivetrain is a wrapper around a DifferentialDrivetrain which allows a drivetrain to install modules. All modules are run, in the order that they are installed, when the `ModularDrivetrain.arcade()` or `ModularDrivetrain.tank()` methods are called. 
 
 A modular drivetrain can be created with the following code:
 ```java
