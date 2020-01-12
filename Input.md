@@ -162,19 +162,6 @@ orientation.getOrientation(); // Contains roll, pitch, and yaw
 ```
 
 # User input
-## EnhancedXboxController
-WPILib now supplied an XboxController class, but the EnhancedXboxController contains Buttons for all of the buttons, triggers, and D-Pad directions on the controller, and easier ways to access the analog sticks and vibration. The following is an example usage of the EnhancedXboxController class:
-```Java
-EnhancedXboxController xbox = new EnhancedXboxController(0);
-xbox.LT.whenPressed(new ExampleCommand());
-xbox.START.whileHeld(new ExampleCommand2());
-xbox.DPAD_UP.whenPressed(new ExampleCommand3());
-double trig = xbox.getTrigger(); // gets the combined left and right trigger values
-double x = xbox.getLeftX(); // gets the position of the left analog stick along the x axis.
-```
-
-See [WPILib ScreenStepsLive](http://wpilib.screenstepslive.com/s/4485/m/13810/l/241904-running-commands-on-joystick-input?id=241904-running-commands-on-joystick-input) for more information on the Button class. 
-
 ## JoystickTransformer
 The JoystickTransformer class contains several static methods which can be used to transform the joystick values to get smoother control over the robot. 
 
