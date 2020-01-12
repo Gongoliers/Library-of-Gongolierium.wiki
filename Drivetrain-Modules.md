@@ -85,7 +85,7 @@ double strength = 0.5;
 var precisionModule = new PrecisionModule(strength);
 ```
 
-### Shifter module
+### Shifter
 The shifter module allows for easier gear shifting. Note: FRC team 5112 has not used shifters on our robots, so we were not able to test this on an actual bot. 
 
 ```java
