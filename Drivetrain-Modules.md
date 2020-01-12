@@ -90,12 +90,20 @@ The shifter module allows for easier gear shifting. Note: FRC team 5112 has not 
 
 ```java
 GearShifter shifter = /* Get your robot's gear shifter here */
-Trigger downshiftTrigger = /* Map the downshift trigger to a button */
 Trigger upshiftTrigger = /* Map the upshift trigger to a button */
 double shiftStopTime = 0.1; // the time in seconds it should take to switch gears safely
 
-var shifterModule = new ShifterModule(shifter, downshiftTrigger, upshiftTrigger, shiftStopTime);
+var shifterModule = new ShifterModule(shifter, shiftStopTime);
 ```
+To upshift or downshift, the following methods can be used:
+
+```java
+shifterModule.upshift();
+
+shifterModule.downshift();
+```
+
+After a shift is requested, the modular drivetrain's `arcade` or `tank` method must be called for the shift to actually occur. 
 
 ### Speed Constraint
 The speed constraint module limits the maximum speed of the robot. This is useful if your drivetrain is too fast and is hard for the drivers to control. 
