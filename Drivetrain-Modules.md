@@ -170,3 +170,11 @@ double slipThreshold = 0.1;
 
 var tractionModule = new TractionControlModule(leftEncoder, rightEncoder, strength, slipThreshold);
 ```
+
+### Voltage Control
+The voltage control module can be used to keep the drivetrain motors running at a consistent voltage even though the battery voltage of the robot might fluctuate. This is useful if you want the robot's movement to be more predictable and consistent throughout a match.
+
+```java
+double maxDriveVoltage = 12;
+var voltageModule = new VoltageControlModule(maxDriveVoltage);
+``` 
