@@ -9,7 +9,7 @@ DifferentialDrive differentialDrive = /* Create a differential drive here */;
 ModularDrivetrain drivetrain = ModularDrivetrain.from(differentialDrive);
 ```
 
-Modules can be added to the drivetrain using the ModularDrivetrain.setModules() method.
+Modules can be added to the drivetrain using the `ModularDrivetrain.setModules()` method.
 ```java
 drivetrain.setModules(
    powerModule,
