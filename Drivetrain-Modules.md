@@ -171,6 +171,25 @@ double slipThreshold = 0.1;
 var tractionModule = new TractionControlModule(leftEncoder, rightEncoder, strength, slipThreshold);
 ```
 
+### Velocity Control
+The velocity control module can be used to set the drivetrain motors to a set velocity rather than voltage or PWM.
+
+```java
+double maxVelocity = 10; // In same units as encoder / second
+double strength = 0.1;
+Encoder leftEncoder = /* Get your robot's encoder here */
+Encoder rightEncoder = /* Get your robot's encoder here */
+var velocityModule = new VelocityControlModule(leftEncoder, rightEncoder, maxVelocity, strength);
+```
+
+To set the robot to the a velocity do the following:
+
+```java
+double desiredVelocity = 9;
+
+modularDrivetrain.set(desiredVelocity / maxVelocity);
+```
+
 ### Voltage Control
 The voltage control module can be used to keep the drivetrain motors running at a consistent voltage even though the battery voltage of the robot might fluctuate. This is useful if you want the robot's movement to be more predictable and consistent throughout a match.
 
