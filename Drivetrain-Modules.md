@@ -182,7 +182,7 @@ Encoder rightEncoder = /* Get your robot's encoder here */
 var velocityModule = new VelocityControlModule(leftEncoder, rightEncoder, maxVelocity, strength);
 ```
 
-To set the robot to the a velocity do the following:
+To set the robot to the velocity do the following:
 
 ```java
 double desiredVelocity = 9;
